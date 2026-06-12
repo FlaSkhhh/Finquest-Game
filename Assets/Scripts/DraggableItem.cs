@@ -1,0 +1,71 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using DG.Tweening;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(CanvasGroup))]
+public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+{
+    Vector3 startingPosition;
+    Transform startingParent;
+    CanvasGroup canvasGroup;
+    SortGameScript controller;
+
+    public bool isCorrectItem;
+    public int currentZoneID = -1; 
+
+    public void Setup(Sprite img, bool isCorrect, SortGameScript script)
+    {
+        controller = script;
+        isCorrectItem = isCorrect;
+
+        if (img != null) GetComponent<Image>().sprite = img;
+
+        startingPosition = transform.localPosition;
+        startingParent = transform.parent;
+        canvasGroup = GetComponent<CanvasGroup>();
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        DOTween.Kill(transform);
+
+        transform.SetAsLastSibling();
+        canvasGroup.blocksRaycasts = false;
+        if (currentZoneID != -1)
+        {
+            currentZoneID = -1;
+            controller.CheckSubmitButtonStatus();
+        }
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        transform.position = eventData.position;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        canvasGroup.blocksRaycasts = true;
+
+        int dropZone = controller.GetDropZoneUnderPointer(eventData.position);
+
+        if (dropZone != -1)
+        {
+            currentZoneID = dropZone;
+            Transform targetAnchor = controller.GetZoneAnchor(dropZone);
+
+            transform.SetParent(targetAnchor, true);
+            //transform.DOLocalMove(Vector3.zero, 0.2f).SetEase(Ease.OutBack);    
+            //because this was causing issue with layoutgroup
+            //LayoutRebuilder.ForceRebuildLayoutImmediate(targetAnchor.GetComponent<RectTransform>());
+        }
+        else
+        {
+            transform.SetParent(startingParent, true);
+            transform.DOLocalMove(startingPosition, 0.3f).SetEase(Ease.OutBack);
+        }
+
+        controller.CheckSubmitButtonStatus();
+    }
+}

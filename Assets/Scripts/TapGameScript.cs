@@ -14,14 +14,14 @@ public class TapGameScript : MonoBehaviour
 
     int correctAnswers = 0;
     int incorrectAnswers = 0;
-    int totalCorrectAnswers = 2;
+    int totalCorrectAnswers = 0;
 
     public void SetUpTapGame(QuestionDataSO questionData)
     {
         CleanUpButtons();   //destroy all old buttons
 
         correctAnswers = 0;
-        incorrectAnswers = 0;
+        incorrectAnswers = 0; totalCorrectAnswers = 0;
         totalCorrectAnswers = questionData.correctItems.Count;
 
         questionText.text = questionData.questionPrompt; 
@@ -99,7 +99,7 @@ public class TapGameScript : MonoBehaviour
         }
     }
 
-    private void ShuffleList(List<int> list)
+    void ShuffleList(List<int> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
         {

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] CanvasGroup sortGameCanvasGroup;
 
     [SerializeField] TapGameScript tapGame;
+    [SerializeField] SwipeGameScript swipeGame;
+    [SerializeField] SortGameScript sortGame;
 
     int currentLevelIndex;
     int currentQuestionIndex;
@@ -60,8 +63,8 @@ public class GameManager : MonoBehaviour
         }
 
         var currentQuestion = levelsData[currentLevelIndex].levelQuestions[currentQuestionIndex];
-
-        switch (currentQuestion.gameType)
+        var currentGameType = SelectGamemode(currentQuestion);
+        switch (currentGameType)
         {
             case GameType.Tapper:
                 ResetAllCanvases();
@@ -72,15 +75,31 @@ public class GameManager : MonoBehaviour
             case GameType.Swiper:
                 ResetAllCanvases();
                 ShowCanvasGroup(swipeGameCanvasGroup, true);
-                // swiperController.InitializeSwiperLevel((SwiperQuestionSO)currentQuestion);
+                swipeGame.SetupSwipeGame((QuestionDataSO)currentQuestion.questionData);
                 break;
 
             case GameType.Sorter:
                 ResetAllCanvases();
                 ShowCanvasGroup(sortGameCanvasGroup, true);
-                // sorterController.InitializeSorterLevel((SorterQuestionSO)currentQuestion);
+                sortGame.SetupSortGame((QuestionDataSO)currentQuestion.questionData);
                 break;
         }
+    }
+
+    GameType SelectGamemode(QuestionSlot currentQuestion)
+    {
+        List<GameType> compatibleGameTypes = new();
+        if (currentQuestion.gameType.HasFlag(GameType.Tapper)) compatibleGameTypes.Add(GameType.Tapper);
+        if (currentQuestion.gameType.HasFlag(GameType.Swiper)) compatibleGameTypes.Add(GameType.Swiper);
+        if (currentQuestion.gameType.HasFlag(GameType.Sorter)) compatibleGameTypes.Add(GameType.Sorter);
+        
+        if(compatibleGameTypes.Count < 1)
+        {
+            Debug.LogError($"NO GAME MODES SELECTED FOR A QUESTION IN LEVEL {currentLevelIndex}");
+            return GameType.Tapper;
+        }
+        GameType random = compatibleGameTypes[Random.Range(0, compatibleGameTypes.Count)];
+        return random;
     }
 
     public void OnMiniGameComplete(bool passedChallenge)
@@ -124,12 +143,13 @@ public class GameManager : MonoBehaviour
     }
 }
 
-
+[System.Flags]
 public enum GameType
 {
-    Tapper,
-    Swiper,
-    Sorter
+    None = 0,   //for checkbox list of compatible gametypes for a ques
+    Tapper = 1 << 0, // 1
+    Swiper = 1 << 1, // 2
+    Sorter = 1 << 2  // 4
 }
 
 public enum SwipeDirection { Left, Right }

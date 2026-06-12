@@ -14,11 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelDataSO
   levelIndex: 1
   levelQuestions:
-  - gameType: 0
-    questionData: {fileID: 11400000, guid: 98bc381e505a0064c8bba2afeb7c7808, type: 2}
-  - gameType: 0
-    questionData: {fileID: 11400000, guid: ae3447bd55b1c2a489563d507abf71e6, type: 2}
-  - gameType: 0
-    questionData: {fileID: 11400000, guid: c01bb8ef30aa38947b5ad85a5f7ba9dd, type: 2}
-  - gameType: 0
-    questionData: {fileID: 11400000, guid: 68d4bc3347401f1448199d13702c3046, type: 2}
+  - gameType: 4
+    questionData: {fileID: 11400000, guid: 820f000ca8399ad41b2c359de11b8fb3, type: 2}
+  - gameType: 3
+    questionData: {fileID: 11400000, guid: 820f000ca8399ad41b2c359de11b8fb3, type: 2}
