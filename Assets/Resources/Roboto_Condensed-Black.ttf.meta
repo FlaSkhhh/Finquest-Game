@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a8557a8f98fc25d4f880a5c1c561c65b
+guid: f00a379bb4046b942a85df0ca7e1cc69
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Noto Color Emoji
+  - Roboto Condensed
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

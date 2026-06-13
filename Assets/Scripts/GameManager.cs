@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,6 +14,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] SwipeGameScript swipeGame;
     [SerializeField] SortGameScript sortGame;
 
+    [SerializeField] CanvasGroup loadingScreen;
+
     int currentLevelIndex;
     int currentQuestionIndex;
     
@@ -20,6 +23,7 @@ public class GameManager : MonoBehaviour
     {
         //for testing 
         currentLevelIndex = 0;
+        SetLoadingScreen(true);
         StartActiveLevel();
     }
 
@@ -32,7 +36,7 @@ public class GameManager : MonoBehaviour
         {
             currentLevelIndex = 0;      //def to level 0 if any issue
         }
-
+        SetLoadingScreen(true);
         StartActiveLevel();
     }
 
@@ -104,22 +108,45 @@ public class GameManager : MonoBehaviour
 
     public void OnMiniGameComplete(bool passedChallenge)
     {
+        SetLoadingScreen(false);
         if (passedChallenge)
         {
             Debug.Log("QUESTION PASSED");
-            currentQuestionIndex++;
-            PlayNextQuestion();
+            /*currentQuestionIndex++;
+            PlayNextQuestion();*/
         }
         else
         {
             //ReportFinalResultToFlutter(false);
             //for testing
             Debug.Log("QUESTION FAILED");
-            currentQuestionIndex++;
-            PlayNextQuestion();
+            /*currentQuestionIndex++;
+            PlayNextQuestion();*/
         }
     }
 
+    void SetLoadingScreen(bool firstLoad)
+    {
+        loadingScreen.blocksRaycasts = true;
+
+        Sequence transitionSeq = DOTween.Sequence();
+
+        transitionSeq.Append(loadingScreen.DOFade(1f, 0.3f));
+
+        transitionSeq.AppendCallback(() => {
+            if (!firstLoad)
+            {
+                currentQuestionIndex++;
+                PlayNextQuestion();
+            }
+        });
+
+        transitionSeq.AppendInterval(0.2f);
+
+        transitionSeq.Append(loadingScreen.DOFade(0f, 0.3f));
+
+        transitionSeq.OnComplete(() => loadingScreen.blocksRaycasts = false);
+    }
 
     void ResetAllCanvases()
     {

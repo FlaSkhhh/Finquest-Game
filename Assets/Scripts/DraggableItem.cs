@@ -49,15 +49,16 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         canvasGroup.blocksRaycasts = true;
 
         int dropZone = controller.GetDropZoneUnderPointer(eventData.position);
+        Transform targetAnchor = controller.GetZoneAnchor(dropZone);
 
-        if (dropZone != -1)
+        //if drop is in a actual zone and zone has less than 4 items in it (current space limit based on zone size)
+        if (dropZone != -1 && targetAnchor.childCount < 4)
         {
             currentZoneID = dropZone;
-            Transform targetAnchor = controller.GetZoneAnchor(dropZone);
 
             transform.SetParent(targetAnchor, true);
-            //transform.DOLocalMove(Vector3.zero, 0.2f).SetEase(Ease.OutBack);    
             //because this was causing issue with layoutgroup
+            //transform.DOLocalMove(Vector3.zero, 0.2f).SetEase(Ease.OutBack);    
             //LayoutRebuilder.ForceRebuildLayoutImmediate(targetAnchor.GetComponent<RectTransform>());
         }
         else

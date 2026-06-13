@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bc425ba497493f4f969f227f789c1e5, type: 3}
-  m_Name: Level 2
+  m_Name: _Level 2
   m_EditorClassIdentifier: Assembly-CSharp::LevelDataSO
   levelIndex: 2
   levelQuestions:
-  - gameType: 0
-    questionData: {fileID: 11400000, guid: 98bc381e505a0064c8bba2afeb7c7808, type: 2}
-  - gameType: 0
-    questionData: {fileID: 0}
-  - gameType: 0
-    questionData: {fileID: 0}
-  - gameType: 0
-    questionData: {fileID: 0}
+  - gameType: -1
+    questionData: {fileID: 11400000, guid: 0682db54595687f45a5e69026ba2776d, type: 2}
+  - gameType: -1
+    questionData: {fileID: 11400000, guid: 2df7d6a54be0a8842ba9eccb9f29edca, type: 2}
+  - gameType: -1
+    questionData: {fileID: 11400000, guid: 815d9418382f1b54cbc7f7db4066719a, type: 2}
+  - gameType: -1
+    questionData: {fileID: 11400000, guid: d1b05cbf647496241842b94ca7e90554, type: 2}

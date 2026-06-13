@@ -113,6 +113,7 @@ public class SwipeGameScript : MonoBehaviour
         currentCardIndex++;
         LoadNextCard();
     }
+
     void PlayFeedbackAnimation(CanvasGroup iconGroup)
     {
         iconGroup.alpha = 1f;

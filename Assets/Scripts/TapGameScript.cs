@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,6 +12,8 @@ public class TapGameScript : MonoBehaviour
     [SerializeField] GameObject buttonPrefab;
 
     [SerializeField] TextMeshProUGUI questionText;
+    [SerializeField] CanvasGroup correctTick;
+    [SerializeField] CanvasGroup incorrectCross;
 
     int correctAnswers = 0;
     int incorrectAnswers = 0;
@@ -61,6 +64,10 @@ public class TapGameScript : MonoBehaviour
         {
             btnObj.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = optionText;
         }
+        float transitionWaitTime = 0.5f;    //this is the time for loading screen to go away
+        btnObj.transform.localScale = Vector3.zero;
+        float staggerDelay = transitionWaitTime + positionIndex * 0.05f;
+        btnObj.transform.DOScale(Vector3.one, 0.4f).SetEase(Ease.OutBack).SetDelay(staggerDelay);
 
         Button btn = btnObj.GetComponent<Button>();
         if (btn != null)
@@ -76,15 +83,37 @@ public class TapGameScript : MonoBehaviour
         if (isCorrectItem)
         {
             correctAnswers++;
-            clickedButton.image.color = Color.green;    //play pop anim
+            //clickedButton.image.color = Color.green;    //play pop anim
         }
         else
         {
             incorrectAnswers++;
-            clickedButton.image.color = Color.red;
+            //clickedButton.image.color = Color.red;
         }
 
-        EvaluateGameState();
+        clickedButton.transform.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InBack).OnComplete(() => {
+            Vector3 buttonPos = clickedButton.transform.position;
+            FeedbackAnimation(buttonPos, isCorrectItem);
+            Destroy(clickedButton.gameObject);
+            EvaluateGameState();
+        });
+    }
+
+    void FeedbackAnimation(Vector3 pos, bool isCorrect)
+    {
+        CanvasGroup iconGroup = isCorrect ? correctTick : incorrectCross;
+        //reset prev animation seq
+        DOTween.Kill(iconGroup.transform);
+        DOTween.Kill(iconGroup);
+
+        iconGroup.alpha = 1f;
+        iconGroup.transform.localScale = Vector3.one * 0.5f;
+        iconGroup.transform.position = pos;
+
+        Sequence iconSeq = DOTween.Sequence();
+        iconSeq.Append(iconGroup.transform.DOScale(Vector3.one, 0.2f).SetEase(Ease.OutBack));
+        iconSeq.AppendInterval(0.3f);
+        iconSeq.Append(iconGroup.DOFade(0f, 0.2f));
     }
 
     void EvaluateGameState()
