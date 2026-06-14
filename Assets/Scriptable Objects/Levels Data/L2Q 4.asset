@@ -16,12 +16,12 @@ MonoBehaviour:
   correctCategoryName: PASSIVE
   incorrectCategoryName: ACTIVE
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: a5dbf0fbd5d83834bbca2d1fa026efb9, type: 3}
     itemText: House Rent
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: e82e862e7193cfc4e80f27add9a29efd, type: 3}
     itemText: Bank Interest
   incorrectItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: b85cbb470aa651448babde06c4a9ffda, type: 3}
     itemText: Shop Worker
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: f302a65813181e747b8ee920ed88fb1c, type: 3}
     itemText: Delivery Rider

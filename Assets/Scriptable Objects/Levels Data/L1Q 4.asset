@@ -16,12 +16,12 @@ MonoBehaviour:
   correctCategoryName: THINK
   incorrectCategoryName: RUSH
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 49f252bab1ef9df4b861ac7c71ed4851, type: 3}
     itemText: Count Cash
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 4b0200ef77878d6408979f1bb8fc91ae, type: 3}
     itemText: Buy Just One
   incorrectItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: c4e5975d8f7110542a36bed1f0c4629a, type: 3}
     itemText: Spend It All!
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: f1b7c67ec95181c45a5f476c7773dc7c, type: 3}
     itemText: Grab Everything!

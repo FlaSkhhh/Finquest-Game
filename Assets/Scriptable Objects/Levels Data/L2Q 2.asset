@@ -16,12 +16,12 @@ MonoBehaviour:
   correctCategoryName: SECURE
   incorrectCategoryName: RISKY
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: e82e862e7193cfc4e80f27add9a29efd, type: 3}
     itemText: Bank Locker
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: eddfe85698eb03d49a39a20495aae383, type: 3}
     itemText: ATM Machine
   incorrectItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 42c27528d806dfe4d94f2ea322194229, type: 3}
     itemText: Under Mattress
-  - itemImage: {fileID: 0}
-    itemText: Pant Pocket
+  - itemImage: {fileID: 21300000, guid: aa03022e61687f44b8926fe76dd3e0c5, type: 3}
+    itemText: Pant Pockets

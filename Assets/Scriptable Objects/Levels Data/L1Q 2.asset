@@ -16,16 +16,16 @@ MonoBehaviour:
   correctCategoryName: NEED
   incorrectCategoryName: WANT
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 43c42e4a53dd4d940b0c594957c7a6e5, type: 3}
     itemText: School Bag
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 65bd4f0b1072f1748837702dccdf7c79, type: 3}
     itemText: Medicine
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 654192b412dc4bb48b256cef9b8b9f7d, type: 3}
     itemText: Water
   incorrectItems:
-  - itemImage: {fileID: 0}
-    itemText: Toy Robot
-  - itemImage: {fileID: 0}
-    itemText: Chocolate
+  - itemImage: {fileID: 21300000, guid: 4b0200ef77878d6408979f1bb8fc91ae, type: 3}
+    itemText: Toy Car
+  - itemImage: {fileID: 21300000, guid: b578770a1d1aa8c449bfd2ff39acdbc4, type: 3}
+    itemText: Cake
   - itemImage: {fileID: 0}
     itemText: Games

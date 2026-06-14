@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 using UnityEngine.UI;
+using TMPro;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
@@ -11,15 +12,18 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     CanvasGroup canvasGroup;
     SortGameScript controller;
 
+    public TextMeshProUGUI descText;
+
     public bool isCorrectItem;
     public int currentZoneID = -1; 
 
-    public void Setup(Sprite img, bool isCorrect, SortGameScript script)
+    public void Setup(Sprite img, bool isCorrect, SortGameScript script, string desc)
     {
         controller = script;
         isCorrectItem = isCorrect;
 
         if (img != null) GetComponent<Image>().sprite = img;
+        descText.text = desc;
 
         startingPosition = transform.localPosition;
         startingParent = transform.parent;

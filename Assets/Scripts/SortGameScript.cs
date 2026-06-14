@@ -75,7 +75,7 @@ public class SortGameScript : MonoBehaviour
         obj.transform.localRotation = Quaternion.Euler(0, 0, randomTilt);
 
         DraggableItem dragScript = obj.GetComponent<DraggableItem>();
-        dragScript.Setup(data.itemImage, isCorrect, this);
+        dragScript.Setup(data.itemImage, isCorrect, this, data.itemText);
         activeItems.Add(dragScript);
     }
 

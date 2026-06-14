@@ -62,7 +62,7 @@ public class TapGameScript : MonoBehaviour
 
         if (!string.IsNullOrWhiteSpace(optionText))
         {
-            btnObj.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = optionText;
+            btnObj.transform.GetComponentInChildren<TextMeshProUGUI>().text = optionText;
         }
         float transitionWaitTime = 0.5f;    //this is the time for loading screen to go away
         btnObj.transform.localScale = Vector3.zero;

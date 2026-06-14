@@ -16,16 +16,16 @@ MonoBehaviour:
   correctCategoryName: MINUS (-)
   incorrectCategoryName: PLUS (+)
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: dda52a9e0de8a2d46aeb8e5941761efb, type: 3}
     itemText: Fix Phone
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 90abfafc7e0ab4e44ba5b016347eb5a1, type: 3}
     itemText: Movie Ticket
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: a3e74deadad4b594e9fcce2c0a88b023, type: 3}
     itemText: Buy Games
   incorrectItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: bc276381e459d7346b9422ed893ac4ed, type: 3}
     itemText: Pocket Money
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: c5e784445d7f05b448f924c5b0a3bade, type: 3}
     itemText: Festival Gift
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: d9f0eac9641569a4c948f2886c73bb7f, type: 3}
     itemText: Sold Old Items

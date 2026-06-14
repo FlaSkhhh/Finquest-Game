@@ -16,12 +16,12 @@ MonoBehaviour:
   correctCategoryName: EARN
   incorrectCategoryName: GIFT
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 151ae483a6418ee43901386c0f0c6740, type: 3}
     itemText: Wash Scooter
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: a0ee11e8b99b82446926e940691826a3, type: 3}
     itemText: Water Plants
   incorrectItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: d316cc14f695e68479df245ae95516a0, type: 3}
     itemText: "Found \u20B9100"
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: c5e784445d7f05b448f924c5b0a3bade, type: 3}
     itemText: Birthday Gift

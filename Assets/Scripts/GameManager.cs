@@ -130,19 +130,26 @@ public class GameManager : MonoBehaviour
         loadingScreen.blocksRaycasts = true;
 
         Sequence transitionSeq = DOTween.Sequence();
+        if (!firstLoad)
+        {
+            transitionSeq.Append(loadingScreen.DOFade(1f, 0.3f));
 
-        transitionSeq.Append(loadingScreen.DOFade(1f, 0.3f));
-
-        transitionSeq.AppendCallback(() => {
-            if (!firstLoad)
+            transitionSeq.AppendCallback(() =>
             {
+
                 currentQuestionIndex++;
                 PlayNextQuestion();
-            }
-        });
 
-        transitionSeq.AppendInterval(0.2f);
+            });
 
+            transitionSeq.AppendInterval(0.2f);
+        }
+        else
+        {
+
+            loadingScreen.alpha = 1.0f;
+            transitionSeq.AppendInterval(0.5f);
+        }
         transitionSeq.Append(loadingScreen.DOFade(0f, 0.3f));
 
         transitionSeq.OnComplete(() => loadingScreen.blocksRaycasts = false);

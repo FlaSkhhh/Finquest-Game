@@ -131,17 +131,20 @@ public class SwipeGameScript : MonoBehaviour
 
         if (cardsRemaining > 3)
         {
+            cardStackBG.gameObject.SetActive(true);
             cardStackBG.color = Color.white;
             cardStackBG.sprite = thiccStackSprite;
         }
         else if (cardsRemaining >= 2)
         {
+            cardStackBG.gameObject.SetActive(true);
             cardStackBG.color = Color.white;
             cardStackBG.sprite = thinkStackSprite;
         }
         else
         {
             cardStackBG.color = Color.clear;
+            cardStackBG.gameObject.SetActive(false);
         }
     }
 

@@ -16,12 +16,12 @@ MonoBehaviour:
   correctCategoryName: SAVE
   incorrectCategoryName: SPEND
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 13fa1352fd1fa8842b9f8ea0617d049e, type: 3}
     itemText: Piggy Bank
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: e82e862e7193cfc4e80f27add9a29efd, type: 3}
     itemText: Bank
   incorrectItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 7b7b5741e7f6afa469fd220bdefdab11, type: 3}
     itemText: Toy Shop
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: ed13fd43e4e3b3449ac450334f603b22, type: 3}
     itemText: Fast Food

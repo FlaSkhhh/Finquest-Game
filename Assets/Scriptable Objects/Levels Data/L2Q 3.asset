@@ -16,12 +16,12 @@ MonoBehaviour:
   correctCategoryName: BANK (+)
   incorrectCategoryName: HOME (=)
   correctItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: af78d0c3cbd4c01459c2a649d6a76529, type: 3}
     itemText: Fixed Deposit
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: e82e862e7193cfc4e80f27add9a29efd, type: 3}
     itemText: Savings Account
   incorrectItems:
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 42c27528d806dfe4d94f2ea322194229, type: 3}
     itemText: Under Mattress
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 74d19baef80f5bc48928166fd56c4fa8, type: 3}
     itemText: In a Drawer
