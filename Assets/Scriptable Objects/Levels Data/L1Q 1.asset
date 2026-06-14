@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20bbb9c118fc7a348ad5b6a90c6abb09, type: 3}
   m_Name: L1Q 1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionDataSO
-  questionPrompt: Which is EARNING?
+  questionPrompt: Which is EARNING MONEY?
   correctCategoryName: EARN
-  incorrectCategoryName: GIFT
+  incorrectCategoryName: RECEIVE
   correctItems:
   - itemImage: {fileID: 21300000, guid: 151ae483a6418ee43901386c0f0c6740, type: 3}
     itemText: Wash Scooter

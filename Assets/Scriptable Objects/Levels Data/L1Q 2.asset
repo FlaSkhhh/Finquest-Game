@@ -27,5 +27,5 @@ MonoBehaviour:
     itemText: Toy Car
   - itemImage: {fileID: 21300000, guid: b578770a1d1aa8c449bfd2ff39acdbc4, type: 3}
     itemText: Cake
-  - itemImage: {fileID: 0}
+  - itemImage: {fileID: 21300000, guid: 618252256530cf34d98650e52a3a6023, type: 3}
     itemText: Games

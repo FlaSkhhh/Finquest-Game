@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,7 +24,7 @@ public class GameManager : MonoBehaviour
     {
         //for testing 
         currentLevelIndex = 0;
-        SetLoadingScreen(true);
+        //SetLoadingScreen(true);
         StartActiveLevel();
     }
 
@@ -36,12 +37,13 @@ public class GameManager : MonoBehaviour
         {
             currentLevelIndex = 0;      //def to level 0 if any issue
         }
-        SetLoadingScreen(true);
+        //SetLoadingScreen(true);
         StartActiveLevel();
     }
 
     public void StartActiveLevel()
     {
+        SetLoadingScreen(true);
         currentQuestionIndex = 0;
         PlayNextQuestion();
     }
@@ -61,6 +63,9 @@ public class GameManager : MonoBehaviour
             else
             {
                 Debug.Log("GAME OVER");
+                DOTween.Kill(loadingScreen.transform);
+                loadingScreen.alpha = 1.0f;
+                loadingScreen.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = $"GAME OVER!";
                 //if all levels finish
             }
             return;
@@ -125,12 +130,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void SetLoadingScreen(bool firstLoad)
+    void SetLoadingScreen(bool levelLoad)
     {
         loadingScreen.blocksRaycasts = true;
 
         Sequence transitionSeq = DOTween.Sequence();
-        if (!firstLoad)
+        if (!levelLoad)
         {
             transitionSeq.Append(loadingScreen.DOFade(1f, 0.3f));
 
@@ -148,11 +153,18 @@ public class GameManager : MonoBehaviour
         {
 
             loadingScreen.alpha = 1.0f;
-            transitionSeq.AppendInterval(0.5f);
+            loadingScreen.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = $"LEVEL {currentLevelIndex + 1}";
+            transitionSeq.AppendInterval(1f);
         }
         transitionSeq.Append(loadingScreen.DOFade(0f, 0.3f));
+        
+        transitionSeq.OnComplete(LoadingScreenTransitionComplete);
+    }
 
-        transitionSeq.OnComplete(() => loadingScreen.blocksRaycasts = false);
+    void LoadingScreenTransitionComplete()
+    {
+        loadingScreen.blocksRaycasts = false;
+        if (loadingScreen.transform.GetChild(0).gameObject.activeInHierarchy) loadingScreen.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "";
     }
 
     void ResetAllCanvases()

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20bbb9c118fc7a348ad5b6a90c6abb09, type: 3}
   m_Name: L2Q 4
   m_EditorClassIdentifier: Assembly-CSharp::QuestionDataSO
-  questionPrompt: Which is PASSIVE?
+  questionPrompt: Which is PASSIVE INCOME?
   correctCategoryName: PASSIVE
   incorrectCategoryName: ACTIVE
   correctItems:

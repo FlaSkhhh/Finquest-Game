@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: L2Q 1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionDataSO
   questionPrompt: What is an EXPENSE?
-  correctCategoryName: MINUS (-)
-  incorrectCategoryName: PLUS (+)
+  correctCategoryName: EXPENSE (-)
+  incorrectCategoryName: EARNING (+)
   correctItems:
   - itemImage: {fileID: 21300000, guid: dda52a9e0de8a2d46aeb8e5941761efb, type: 3}
     itemText: Fix Phone

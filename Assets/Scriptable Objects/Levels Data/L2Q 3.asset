@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20bbb9c118fc7a348ad5b6a90c6abb09, type: 3}
   m_Name: L2Q 3
   m_EditorClassIdentifier: Assembly-CSharp::QuestionDataSO
-  questionPrompt: Where does money GROW?
-  correctCategoryName: BANK (+)
-  incorrectCategoryName: HOME (=)
+  questionPrompt: Where does MONEY GROW?
+  correctCategoryName: GROW (+)
+  incorrectCategoryName: STAY (=)
   correctItems:
   - itemImage: {fileID: 21300000, guid: af78d0c3cbd4c01459c2a649d6a76529, type: 3}
     itemText: Fixed Deposit
