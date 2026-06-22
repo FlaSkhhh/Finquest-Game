@@ -12,8 +12,8 @@ public class TapGameScript : MonoBehaviour
     [SerializeField] GameObject buttonPrefab;
 
     [SerializeField] TextMeshProUGUI questionText;
-    [SerializeField] CanvasGroup correctTick;
-    [SerializeField] CanvasGroup incorrectCross;
+    [SerializeField] GameObject correctTick;
+    [SerializeField] GameObject incorrectCross;
 
     int correctAnswers = 0;
     int incorrectAnswers = 0;
@@ -64,10 +64,10 @@ public class TapGameScript : MonoBehaviour
         {
             btnObj.transform.GetComponentInChildren<TextMeshProUGUI>().text = optionText;
         }
-        float transitionWaitTime = 0.5f;    //this is the time for loading screen to go away
+        float transitionWaitTime = 0.6f;    //this is the time for loading screen to go away before spawing
         btnObj.transform.localScale = Vector3.zero;
-        float staggerDelay = transitionWaitTime + positionIndex * 0.05f;
-        btnObj.transform.DOScale(Vector3.one, 0.4f).SetEase(Ease.OutBack).SetDelay(staggerDelay);
+        float staggerDelay = transitionWaitTime + positionIndex * 0.1f;
+        btnObj.transform.DOScale(Vector3.one, 0.6f).SetEase(Ease.OutBack).SetDelay(staggerDelay);
 
         Button btn = btnObj.GetComponent<Button>();
         if (btn != null)
@@ -90,8 +90,8 @@ public class TapGameScript : MonoBehaviour
             incorrectAnswers++;
             //clickedButton.image.color = Color.red;
         }
-
-        clickedButton.transform.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InBack).OnComplete(() => {
+        DOTween.Kill(clickedButton.transform);
+        clickedButton.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() => {
             Vector3 buttonPos = clickedButton.transform.position;
             FeedbackAnimation(buttonPos, isCorrectItem);
             Destroy(clickedButton.gameObject);
@@ -101,7 +101,8 @@ public class TapGameScript : MonoBehaviour
 
     void FeedbackAnimation(Vector3 pos, bool isCorrect)
     {
-        CanvasGroup iconGroup = isCorrect ? correctTick : incorrectCross;
+        GameObject go = isCorrect ? Instantiate(correctTick,this.transform) : Instantiate(incorrectCross,this.transform);
+        CanvasGroup iconGroup = go.GetComponent<CanvasGroup>();
         //reset prev animation seq
         DOTween.Kill(iconGroup.transform);
         DOTween.Kill(iconGroup);
@@ -111,6 +112,7 @@ public class TapGameScript : MonoBehaviour
         iconGroup.transform.position = pos;
 
         Sequence iconSeq = DOTween.Sequence();
+        iconSeq.OnComplete(() => Destroy(go));
         iconSeq.Append(iconGroup.transform.DOScale(Vector3.one, 0.2f).SetEase(Ease.OutBack));
         iconSeq.AppendInterval(0.3f);
         iconSeq.Append(iconGroup.DOFade(0f, 0.2f));

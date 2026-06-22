@@ -6,20 +6,34 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] LevelDataSO[] levelsData; 
+    [SerializeField] LevelDataSO[] levelsData;
+    [SerializeField] Canvas mainUICanvas;
+
     [SerializeField] CanvasGroup tapGameCanvasGroup;
     [SerializeField] CanvasGroup swipeGameCanvasGroup;
     [SerializeField] CanvasGroup sortGameCanvasGroup;
+    [SerializeField] CanvasGroup catchGameCanvasGroup;
 
     [SerializeField] TapGameScript tapGame;
     [SerializeField] SwipeGameScript swipeGame;
     [SerializeField] SortGameScript sortGame;
+    [SerializeField] CatchGameScript catchGame;
 
     [SerializeField] CanvasGroup loadingScreen;
 
     int currentLevelIndex;
     int currentQuestionIndex;
-    
+
+    void Awake()
+    {
+        float currentRatio = (float)Screen.width / (float)Screen.height;
+        //for wide screen tabs
+        if (currentRatio > 0.6f)
+        {
+            mainUICanvas.GetComponent<CanvasScaler>().matchWidthOrHeight = 1;   //make it match width like with landscape for tabs or werid aspect ratio devices
+        }
+    }
+
     void Start()
     {
         //for testing 
@@ -92,6 +106,12 @@ public class GameManager : MonoBehaviour
                 ShowCanvasGroup(sortGameCanvasGroup, true);
                 sortGame.SetupSortGame((QuestionDataSO)currentQuestion.questionData);
                 break;
+
+            case GameType.Catcher:
+                ResetAllCanvases();
+                ShowCanvasGroup(catchGameCanvasGroup, true);
+                catchGame.SetUpCatchGame((QuestionDataSO)currentQuestion.questionData);
+                break;
         }
     }
 
@@ -101,6 +121,7 @@ public class GameManager : MonoBehaviour
         if (currentQuestion.gameType.HasFlag(GameType.Tapper)) compatibleGameTypes.Add(GameType.Tapper);
         if (currentQuestion.gameType.HasFlag(GameType.Swiper)) compatibleGameTypes.Add(GameType.Swiper);
         if (currentQuestion.gameType.HasFlag(GameType.Sorter)) compatibleGameTypes.Add(GameType.Sorter);
+        if (currentQuestion.gameType.HasFlag(GameType.Catcher)) compatibleGameTypes.Add(GameType.Catcher);
         
         if(compatibleGameTypes.Count < 1)
         {
@@ -138,10 +159,9 @@ public class GameManager : MonoBehaviour
         if (!levelLoad)
         {
             transitionSeq.Append(loadingScreen.DOFade(1f, 0.3f));
-
+            transitionSeq.AppendInterval(1f);
             transitionSeq.AppendCallback(() =>
             {
-
                 currentQuestionIndex++;
                 PlayNextQuestion();
 
@@ -154,7 +174,7 @@ public class GameManager : MonoBehaviour
 
             loadingScreen.alpha = 1.0f;
             loadingScreen.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = $"LEVEL {currentLevelIndex + 1}";
-            transitionSeq.AppendInterval(1f);
+            transitionSeq.AppendInterval(0.5f);
         }
         transitionSeq.Append(loadingScreen.DOFade(0f, 0.3f));
         
@@ -172,8 +192,9 @@ public class GameManager : MonoBehaviour
         ShowCanvasGroup(tapGameCanvasGroup, false);
         ShowCanvasGroup(swipeGameCanvasGroup, false);
         ShowCanvasGroup(sortGameCanvasGroup, false);
+        ShowCanvasGroup(catchGameCanvasGroup, false);
     }
-    private void ShowCanvasGroup(CanvasGroup group, bool show)
+    void ShowCanvasGroup(CanvasGroup group, bool show)
     {
         group.alpha = show ? 1f : 0f;
         group.interactable = show;
@@ -195,7 +216,8 @@ public enum GameType
     None = 0,   //for checkbox list of compatible gametypes for a ques
     Tapper = 1 << 0, // 1
     Swiper = 1 << 1, // 2
-    Sorter = 1 << 2  // 4
+    Sorter = 1 << 2,  // 4
+    Catcher = 1 << 3  // 4
 }
 
 public enum SwipeDirection { Left, Right }
