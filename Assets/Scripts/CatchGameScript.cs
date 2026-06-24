@@ -1,8 +1,6 @@
 using DG.Tweening;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
-using UnityEditor.EditorTools;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -49,7 +47,7 @@ public class CatchGameScript : MonoBehaviour
     {
         correctAnswersCaughtIndex.Clear();
         //check if y pos is causing any issues if so keep it fixed at start
-        basketTransform.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, laneButtons[0].transform.position.y + 300f);
+        //basketTransform.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, laneButtons[0].transform.position.y + 300f);
         currentLane = 1;
         foreach(Transform child in basketItemsSpots)
         {
@@ -61,6 +59,7 @@ public class CatchGameScript : MonoBehaviour
         //only correct count because we spawn incorrect at same time but only correct matter
         totalCorrectAnswers = questionData.correctItems.Count;
         questionText.text = questionData.questionPrompt;
+        questionText.text += "\nCatch only the correct items!";
 
         StartItemFall();
     }
@@ -94,13 +93,14 @@ public class CatchGameScript : MonoBehaviour
     void StartItemFall()
     {
         inputLocked = false;
+        basketTransform.DOScale(Vector3.one, 0.2f).SetEase(Ease.OutBack);
         itemsResolvedThisWave = 0;
 
         int lane1 = Random.Range(0, 3);
         int lane2 = (lane1 + Random.Range(1, 3)) % 3;
 
         //trick em sometimes with double incorrect spawn
-        bool doubleWrong = (Random.Range(0, 100) < 20) && currentData.incorrectItems.Count >= 2;
+        bool doubleWrong = (Random.Range(0, 100) < 15) && currentData.incorrectItems.Count >= 2;
 
         QuestionItem itemAData;
         QuestionItem itemBData;
@@ -126,16 +126,23 @@ public class CatchGameScript : MonoBehaviour
             isItemACorrect = true;
         }
 
-        fallingItemsPool[0].SetFallingItem(itemAData.itemImage, itemAData.itemText, itemAIndex, isItemACorrect, lane1, Random.Range(0.2f, 0.8f));
-        fallingItemsPool[1].SetFallingItem(itemBData.itemImage, itemBData.itemText, itemBIndex, false, lane2, Random.Range(0.2f,0.8f));
+        fallingItemsPool[0].SetFallingItem(itemAData.itemImage, itemAData.itemText, itemAIndex, isItemACorrect, lane1, Random.Range(0.8f, 1.6f));
+        fallingItemsPool[1].SetFallingItem(itemBData.itemImage, itemBData.itemText, itemBIndex, false, lane2, Random.Range(0.8f, 1.6f));
     }
 
-    public void CatchItem(bool isCorrect, Sprite caughtSprite, int caughtItemIndex)
+    public void LockBasket()
     {
         inputLocked = true;
-        if (isCorrect) correctAnswersCaughtIndex.Add(caughtItemIndex);
 
-        basketTransform.DOScale(new Vector3(1.1f, 0.9f, 1f), 0.1f).SetLoops(2, LoopType.Yoyo);
+        basketTransform.DOScale(new Vector3(1.05f, 0.9f, 1f), 0.1f);
+    }
+
+    public void CatchItem(bool isCorrect, Sprite caughtSprite, int caughtItemIndex, GameObject caughtGO)
+    {
+        if (isCorrect) correctAnswersCaughtIndex.Add(caughtItemIndex);
+        caughtGO.transform.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InBack).OnComplete(() => caughtGO.SetActive(false));
+
+        basketTransform.DOScale(new Vector3(1.2f, 0.9f, 1f), 0.1f).SetLoops(2, LoopType.Yoyo);
 
         if (isCorrect)
         {
@@ -146,7 +153,12 @@ public class CatchGameScript : MonoBehaviour
         else
         {
             incorrectAnswers++;
-            basketTransform.DOShakePosition(0.3f, new Vector3(10f, 0, 0), 20);
+            basketTransform.DOShakePosition(0.4f, new Vector3(30f, 0, 0), 30, 90);
+
+            Image basketImage = basketTransform.GetComponent<Image>();
+            basketImage.color = Color.red;
+            basketImage.DOColor(Color.white, 0.4f).SetEase(Ease.InQuad);
+
         }
 
         ItemResolved();
@@ -164,7 +176,6 @@ public class CatchGameScript : MonoBehaviour
         //for the 2 falling items completing their fall
         if (correctAnswers >= totalCorrectAnswers && itemsResolvedThisWave >= 2)
         {
-            Debug.Log("LEVEL COMPLETE!");
             gameManager.OnMiniGameComplete(incorrectAnswers < 1);
             return;
         }

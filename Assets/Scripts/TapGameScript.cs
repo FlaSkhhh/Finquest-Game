@@ -27,7 +27,8 @@ public class TapGameScript : MonoBehaviour
         incorrectAnswers = 0; totalCorrectAnswers = 0;
         totalCorrectAnswers = questionData.correctItems.Count;
 
-        questionText.text = questionData.questionPrompt; 
+        questionText.text = questionData.questionPrompt;
+        questionText.text += "\nTap only the correct items!";
 
         List<int> availableIndices = new List<int> { 0, 1, 2, 3, 4, 5 };    //6 fixed manual buttons rn
         ShuffleList(availableIndices);
@@ -64,10 +65,10 @@ public class TapGameScript : MonoBehaviour
         {
             btnObj.transform.GetComponentInChildren<TextMeshProUGUI>().text = optionText;
         }
-        float transitionWaitTime = 0.6f;    //this is the time for loading screen to go away before spawing
+
         btnObj.transform.localScale = Vector3.zero;
-        float staggerDelay = transitionWaitTime + positionIndex * 0.1f;
-        btnObj.transform.DOScale(Vector3.one, 0.6f).SetEase(Ease.OutBack).SetDelay(staggerDelay);
+        float staggerDelay = gameManager.loadingScreenFadeTime + positionIndex * 0.1f;
+        btnObj.transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack).SetDelay(staggerDelay);
 
         Button btn = btnObj.GetComponent<Button>();
         if (btn != null)
@@ -79,11 +80,12 @@ public class TapGameScript : MonoBehaviour
     void OnButtonTapped(Button clickedButton, bool isCorrectItem)
     {
         clickedButton.interactable = false;
-
+        bool isGameOver = false;
         if (isCorrectItem)
         {
             correctAnswers++;
             //clickedButton.image.color = Color.green;    //play pop anim
+            if(correctAnswers >= totalCorrectAnswers) isGameOver = true;
         }
         else
         {
@@ -91,11 +93,12 @@ public class TapGameScript : MonoBehaviour
             //clickedButton.image.color = Color.red;
         }
         DOTween.Kill(clickedButton.transform);
-        clickedButton.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() => {
-            Vector3 buttonPos = clickedButton.transform.position;
+        Vector3 buttonPos = clickedButton.transform.position;
+
+        clickedButton.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).SetLink(clickedButton.gameObject).OnComplete(() => {
             FeedbackAnimation(buttonPos, isCorrectItem);
             Destroy(clickedButton.gameObject);
-            EvaluateGameState();
+            if(isGameOver) EvaluateGameState();
         });
     }
 

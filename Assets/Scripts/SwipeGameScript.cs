@@ -46,6 +46,7 @@ public class SwipeGameScript : MonoBehaviour
         activeDeck.Clear();
 
         questionText.text = questionData.questionPrompt;
+        questionText.text += "\nSwipe the card in the correct direction!";
         rightSideLabel.text = questionData.correctCategoryName;
         leftSideLabel.text = questionData.incorrectCategoryName;
 

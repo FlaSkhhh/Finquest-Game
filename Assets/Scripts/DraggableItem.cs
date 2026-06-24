@@ -15,8 +15,9 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public TextMeshProUGUI descText;
 
     public bool isCorrectItem;
-    public int currentZoneID = -1; 
+    public int currentZoneID = -1;
 
+    Tween idleAnim;
     public void Setup(Sprite img, bool isCorrect, SortGameScript script, string desc)
     {
         controller = script;
@@ -30,9 +31,21 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         canvasGroup = GetComponent<CanvasGroup>();
     }
 
+    public void StartAnimation()
+    {
+        transform.localScale = Vector3.one;
+        idleAnim = transform.DOScale(new Vector3(0.85f, 0.85f, 1f), 1f)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetLink(gameObject);
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
         DOTween.Kill(transform);
+
+        if (idleAnim != null) idleAnim.Kill();
+        transform.localScale = Vector3.one;
 
         transform.SetAsLastSibling();
         canvasGroup.blocksRaycasts = false;
@@ -68,7 +81,9 @@ public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         else
         {
             transform.SetParent(startingParent, true);
+            transform.localScale = Vector3.one;
             transform.DOLocalMove(startingPosition, 0.3f).SetEase(Ease.OutBack);
+            StartAnimation();
         }
 
         controller.CheckSubmitButtonStatus();

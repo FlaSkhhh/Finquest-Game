@@ -33,6 +33,7 @@ public class SortGameScript : MonoBehaviour
         CleanUp();
 
         questionText.text = questionData.questionPrompt;
+        questionText.text += "\nSort the items to the correct zones!";
         rightSideLabel.text = questionData.correctCategoryName;
         leftSideLabel.text = questionData.incorrectCategoryName;
        
@@ -71,12 +72,25 @@ public class SortGameScript : MonoBehaviour
     {
         GameObject obj = Instantiate(draggableItemPrefab, trayPositions[trayIndex]);
         obj.transform.localPosition = Vector3.zero;
-        float randomTilt = Random.Range(0f, 360f);
-        obj.transform.localRotation = Quaternion.Euler(0, 0, randomTilt);
 
         DraggableItem dragScript = obj.GetComponent<DraggableItem>();
         dragScript.Setup(data.itemImage, isCorrect, this, data.itemText);
         activeItems.Add(dragScript);
+
+        //spawn anim
+        Sequence seq = DOTween.Sequence();
+        obj.transform.localScale = Vector3.zero;
+        float staggerDelay = gameManager.loadingScreenFadeTime + trayIndex * 0.1f;
+        seq.Append(obj.transform.DOScale(Vector3.one, 0.6f).SetEase(Ease.OutBack).SetDelay(staggerDelay));
+
+        float randomTilt = Random.Range(-30f, 30f);
+        //obj.transform.localRotation = Quaternion.Euler(0, 0, randomTilt);
+        obj.transform.DORotate(new(0, 0, randomTilt), 0.6f);
+
+        seq.OnComplete(() => {
+            dragScript.StartAnimation();
+        });
+        
     }
 
     public int GetDropZoneUnderPointer(Vector2 pointerPos)

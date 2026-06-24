@@ -6,31 +6,42 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("Levels Input Field")]
     [SerializeField] LevelDataSO[] levelsData;
     [SerializeField] Canvas mainUICanvas;
+    [SerializeField] Material bgMat;
 
+    [Header("Imp Words Info")]
+    [SerializeField] DictionaryPopup dictionaryPopup;
+
+    [Header("Games Canvases")]
     [SerializeField] CanvasGroup tapGameCanvasGroup;
     [SerializeField] CanvasGroup swipeGameCanvasGroup;
     [SerializeField] CanvasGroup sortGameCanvasGroup;
     [SerializeField] CanvasGroup catchGameCanvasGroup;
 
+    [Header("Games Scripts")]
     [SerializeField] TapGameScript tapGame;
     [SerializeField] SwipeGameScript swipeGame;
     [SerializeField] SortGameScript sortGame;
     [SerializeField] CatchGameScript catchGame;
 
+    [Header("Loading Screen")]
     [SerializeField] CanvasGroup loadingScreen;
+    public float loadingScreenFadeTime = 0.5f;
+    Sequence loadingTransitionSeq;
 
     int currentLevelIndex;
     int currentQuestionIndex;
 
     void Awake()
     {
+        Application.targetFrameRate = 60;
         float currentRatio = (float)Screen.width / (float)Screen.height;
         //for wide screen tabs
         if (currentRatio > 0.6f)
         {
-            mainUICanvas.GetComponent<CanvasScaler>().matchWidthOrHeight = 1;   //make it match width like with landscape for tabs or werid aspect ratio devices
+            mainUICanvas.GetComponent<CanvasScaler>().matchWidthOrHeight = 1;   //make it match height like with landscape for tabs or werid aspect ratio devices
         }
     }
 
@@ -40,6 +51,17 @@ public class GameManager : MonoBehaviour
         currentLevelIndex = 0;
         //SetLoadingScreen(true);
         StartActiveLevel();
+    }
+
+    Vector2 offset;
+    float offsetMag;
+    void FixedUpdate()
+    {
+        //bg tiling math
+        offsetMag = Mathf.Repeat(Time.time * 0.1f,1);
+        //+ve x but -ve y so that bg goes to top left
+        offset = new (offsetMag, -offsetMag);
+        bgMat.mainTextureOffset = offset;
     }
 
     //getting level index from flutter app
@@ -58,12 +80,15 @@ public class GameManager : MonoBehaviour
     public void StartActiveLevel()
     {
         SetLoadingScreen(true);
-        currentQuestionIndex = 0;
-        PlayNextQuestion();
+        //now the question is started after loading completion 
+        //currentQuestionIndex = 0;
+        //PlayNextQuestion();
     }
 
     void PlayNextQuestion()
     {
+        dictionaryPopup.ForceCloseForNextLevel();
+        ResetAllCanvases();
         if (currentQuestionIndex >= levelsData[currentLevelIndex].levelQuestions.Count)
         {
             //ReportFinalResultToFlutter(true);
@@ -77,8 +102,9 @@ public class GameManager : MonoBehaviour
             else
             {
                 Debug.Log("GAME OVER");
-                DOTween.Kill(loadingScreen.transform);
+                if (loadingTransitionSeq != null) loadingTransitionSeq.Kill();
                 loadingScreen.alpha = 1.0f;
+                loadingScreen.blocksRaycasts = true;
                 loadingScreen.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = $"GAME OVER!";
                 //if all levels finish
             }
@@ -87,30 +113,32 @@ public class GameManager : MonoBehaviour
 
         var currentQuestion = levelsData[currentLevelIndex].levelQuestions[currentQuestionIndex];
         var currentGameType = SelectGamemode(currentQuestion);
+        QuestionDataSO currentQData = (QuestionDataSO)currentQuestion.questionData;
+        dictionaryPopup.BuildDictionary(currentQData.impWords);
         switch (currentGameType)
         {
             case GameType.Tapper:
-                ResetAllCanvases();
+                //ResetAllCanvases();
                 ShowCanvasGroup(tapGameCanvasGroup, true);
-                tapGame.SetUpTapGame((QuestionDataSO)currentQuestion.questionData);
+                tapGame.SetUpTapGame(currentQData);
                 break;
 
             case GameType.Swiper:
-                ResetAllCanvases();
+                //ResetAllCanvases();
                 ShowCanvasGroup(swipeGameCanvasGroup, true);
-                swipeGame.SetupSwipeGame((QuestionDataSO)currentQuestion.questionData);
+                swipeGame.SetupSwipeGame(currentQData);
                 break;
 
             case GameType.Sorter:
-                ResetAllCanvases();
+                //ResetAllCanvases();
                 ShowCanvasGroup(sortGameCanvasGroup, true);
-                sortGame.SetupSortGame((QuestionDataSO)currentQuestion.questionData);
+                sortGame.SetupSortGame(currentQData);
                 break;
 
             case GameType.Catcher:
-                ResetAllCanvases();
+                
                 ShowCanvasGroup(catchGameCanvasGroup, true);
-                catchGame.SetUpCatchGame((QuestionDataSO)currentQuestion.questionData);
+                catchGame.SetUpCatchGame(currentQData);
                 break;
         }
     }
@@ -151,34 +179,37 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void SetLoadingScreen(bool levelLoad)
+    void SetLoadingScreen(bool newLevelLoad)
     {
+        if (loadingTransitionSeq != null && loadingTransitionSeq.IsActive()) loadingTransitionSeq.Kill(); 
         loadingScreen.blocksRaycasts = true;
 
-        Sequence transitionSeq = DOTween.Sequence();
-        if (!levelLoad)
+        loadingTransitionSeq = DOTween.Sequence();
+        if (!newLevelLoad)
         {
-            transitionSeq.Append(loadingScreen.DOFade(1f, 0.3f));
-            transitionSeq.AppendInterval(1f);
-            transitionSeq.AppendCallback(() =>
+            loadingTransitionSeq.Append(loadingScreen.DOFade(1f, 0.3f));
+            loadingTransitionSeq.AppendInterval(0.5f);
+            loadingTransitionSeq.AppendCallback(() =>
             {
                 currentQuestionIndex++;
                 PlayNextQuestion();
 
             });
-
-            transitionSeq.AppendInterval(0.2f);
         }
         else
         {
-
             loadingScreen.alpha = 1.0f;
             loadingScreen.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = $"LEVEL {currentLevelIndex + 1}";
-            transitionSeq.AppendInterval(0.5f);
+            loadingTransitionSeq.AppendInterval(1f);
+            loadingTransitionSeq.AppendCallback(() =>
+            {
+                currentQuestionIndex = 0;
+                PlayNextQuestion();
+            });
         }
-        transitionSeq.Append(loadingScreen.DOFade(0f, 0.3f));
-        
-        transitionSeq.OnComplete(LoadingScreenTransitionComplete);
+        loadingTransitionSeq.Append(loadingScreen.DOFade(0f, loadingScreenFadeTime)).SetEase(Ease.InExpo);
+
+        loadingTransitionSeq.OnComplete(LoadingScreenTransitionComplete);
     }
 
     void LoadingScreenTransitionComplete()
@@ -220,4 +251,4 @@ public enum GameType
     Catcher = 1 << 3  // 4
 }
 
-public enum SwipeDirection { Left, Right }
+public enum SwipeDirection { Left, Right} 

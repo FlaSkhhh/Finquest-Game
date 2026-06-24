@@ -5,9 +5,15 @@ public class BasketSwipeHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
 {
     //keep the basket GO over the buttons in heirarchy to avoid raycast blocking
     [SerializeField] CatchGameScript catchGameScript;
-    [SerializeField] float swipeThreshold = 250f;
 
+    float swipeThreshold = 250f;
     private Vector2 startDragPos;
+
+    void Start()
+    {
+        //since screen is divided to 6 parts we do 1/5 so we are into the next lane 
+        swipeThreshold = Screen.width / 5f;
+    }
 
     public void OnBeginDrag(PointerEventData eventData)
     {

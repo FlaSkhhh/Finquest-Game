@@ -80,9 +80,35 @@ public class SwipeCardUI : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndD
     public void ResetCardInstantly()
     {
         DOTween.Kill(transform);
-        transform.localPosition = startingPosition;
-        transform.localRotation = startingRotation;
+
+        Vector3 spawnOffset = new Vector3(-18f, -24f, 0f);
+        transform.localPosition = startingPosition + spawnOffset;
+
+        transform.localRotation = Quaternion.Euler(0, 0, 7f);
         transform.localScale = Vector3.one;
+        canvasGroup.alpha = 0f;
+        canvasGroup.blocksRaycasts = false;
+
+        // 2. Animate it flying into the default center position
+        Sequence dealSeq = DOTween.Sequence();
+
+        // Slide to center
+        dealSeq.Append(transform.DOLocalMove(startingPosition, 0.4f).SetEase(Ease.OutBack));
+
+        // Spin back to 0 rotation
+        dealSeq.Join(transform.DOLocalRotate(startingRotation.eulerAngles, 0.4f).SetEase(Ease.OutBack));
+
+        // Fade in quickly during the flight
+        dealSeq.Join(canvasGroup.DOFade(1f, 0.25f));
+
+        // Unlock the card for the player ONLY after it perfectly lands
+        dealSeq.OnComplete(() => {
+            canvasGroup.blocksRaycasts = true;
+        });
+
+        /*transform.localPosition = startingPosition;
+        transform.localRotation = startingRotation;
+        transform.localScale = Vector3.one;*/
 
         canvasGroup.blocksRaycasts = true;
     }

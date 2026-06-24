@@ -70,6 +70,7 @@ public class FallingItemScript : MonoBehaviour
     void ItemCaught()
     {
         //call from either collider or other method and then give sprite to catchGameScript to add in basket if correct while making this disapper
+        catchGame.LockBasket();
         falling = false;
         transform.DOKill();
 
@@ -77,9 +78,9 @@ public class FallingItemScript : MonoBehaviour
         itemImage.DOFade(0, 0.2f);
         itemText.DOFade(0, 0.2f).OnComplete(() =>
         {
-            gameObject.SetActive(false);
+            //if(isCorrect) gameObject.SetActive(false);
             // Tell manager we caught it, pass our sprite so it can put a fake one in the basket
-            catchGame.CatchItem(isCorrect, itemImage.sprite, optionIndex);
+            catchGame.CatchItem(isCorrect, itemImage.sprite, optionIndex, this.gameObject);
         });
     }
 
