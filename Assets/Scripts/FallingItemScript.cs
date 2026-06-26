@@ -35,10 +35,15 @@ public class FallingItemScript : MonoBehaviour
         });
     }
 
+
+    Transform targetDespawn;
+    Transform basket;
     void StartFall()
     {
         falling = true;
         transform.position = catchGame.SpawnPointsGetter()[lane].position;
+        targetDespawn = catchGame.DespawnPointsGetter()[lane];
+        basket = catchGame.BasketTransformGetter();
         gameObject.SetActive(true);
     }
 
@@ -46,21 +51,18 @@ public class FallingItemScript : MonoBehaviour
     {
         if (falling)
         {
-            Transform targetDespawn = catchGame.DespawnPointsGetter()[lane];
-            Transform basket = catchGame.BasketTransformGetter();
-
             transform.position = Vector3.MoveTowards(transform.position, targetDespawn.position, fallingSpeed * Time.deltaTime);
 
-            if (Mathf.Abs(transform.position.x - basket.position.x) < 10f)
+            if (Mathf.Abs(transform.position.y - basket.position.y) < catchDistanceThreshold)
             {
-                if (Mathf.Abs(transform.position.y - basket.position.y) < catchDistanceThreshold)
+                if (Mathf.Abs(transform.position.x - basket.position.x) < 10f)
                 {
                     ItemCaught();
                     return;
                 }
             }
 
-            if (Vector3.Distance(transform.position, targetDespawn.position) < 5f)
+            if (transform.position.y <= targetDespawn.position.y + 5f)
             {
                 ItemDespawned();
             }
