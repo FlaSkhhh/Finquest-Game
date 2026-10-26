@@ -75,15 +75,11 @@ MonoBehaviour:
       - rid: 6852985685364965381
       - rid: 6852985685364965384
       - rid: 6852985685364965385
-      - rid: 6852985685364965386
       - rid: 6852985685364965392
       - rid: 6852985685364965394
       - rid: 8712630790384254976
       - rid: 4284062438471237637
-      - rid: 5747374308340793346
-      - rid: 5747374308340793347
       - rid: 5747374308340793348
-      - rid: 4020324718256062469
       - rid: 4020324718256062472
       - rid: 4020324718256062474
   m_AssetVersion: 10
@@ -140,7 +136,7 @@ MonoBehaviour:
       type: {class: URPTerrainShaderSetting, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
         m_Version: 0
-        m_IncludeTerrainShaders: 1
+        m_IncludeTerrainShaders: 0
     - rid: 4020324718256062471
       type: {class: OnTilePostProcessResource, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
@@ -186,7 +182,7 @@ MonoBehaviour:
       type: {class: URPReflectionProbeSettings, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
         version: 1
-        useReflectionProbeRotation: 1
+        useReflectionProbeRotation: 0
     - rid: 5747374308340793344
       type: {class: UniversalRenderPipelineEditorAssets, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:

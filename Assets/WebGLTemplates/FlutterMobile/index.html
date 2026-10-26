@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Unity WebGL Player | {{{ PRODUCT_NAME }}}</title>
+    <title>Unity WebGL Player | Finance App Games</title>
     <style>
       body, html {
         margin: 0;
         padding: 0;
         width: 100%;
-        height: 100dvh; /* dvh ensures the mobile URL bar doesn't cut off the game! */
+        height: 100dvh;
         overflow: hidden;
-        background-color: #000000; 
+        background-color: #70E1F5; /* Fallback flat color */
       }
       #unity-container {
         width: 100%;
@@ -24,6 +24,58 @@
         height: 100%;
         display: block;
       }
+      
+      /* --- KID-FRIENDLY LOADING SCREEN CSS --- */
+      #loading-cover {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Fun, vibrant sky gradient */
+        background: linear-gradient(135deg, #70E1F5 0%, #FFD194 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 10;
+      }
+      
+      #loading-text {
+        font-family: "Arial Rounded MT Bold", "Comic Sans MS", "Chalkboard SE", sans-serif;
+        font-size: 32px;
+        color: #FFFFFF;
+        font-weight: 900;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        /* Thick playful text shadow */
+        text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.15);
+        animation: bounce 1.5s infinite;
+      }
+
+      #unity-progress-bar-empty {
+        width: 280px; 
+        height: 28px; /* Chunky and thick */
+        background: #FFFFFF;
+        border: 4px solid #FFFFFF;
+        border-radius: 30px; /* Soft pill shape */
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      
+      #unity-progress-bar-full {
+        width: 0%;
+        height: 100%;
+        background: #FF8C00; /* Bright playful orange */
+        border-radius: 20px;
+        transition: width 0.15s ease-out;
+      }
+
+      /* Gentle bouncing animation for the loading text */
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
     </style>
   </head>
   <body>
@@ -31,8 +83,18 @@
       <canvas id="unity-canvas" tabindex="-1"></canvas>
     </div>
     
+    <!-- --- KID-FRIENDLY LOADING SCREEN HTML --- -->
+    <div id="loading-cover">
+      <div id="loading-text">LOADING...</div>
+      <div id="unity-progress-bar-empty">
+        <div id="unity-progress-bar-full"></div>
+      </div>
+    </div>
+    
     <script>
       var canvas = document.querySelector("#unity-canvas");
+      var loadingCover = document.querySelector("#loading-cover");
+      var progressBarFull = document.querySelector("#unity-progress-bar-full");
 
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
@@ -40,19 +102,12 @@
         dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
         frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
         codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
-#if MEMORY_FILENAME
-        memoryUrl: buildUrl + "/{{{ MEMORY_FILENAME }}}",
-#endif
-#if SYMBOLS_FILENAME
-        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
-#endif
         streamingAssetsUrl: "StreamingAssets",
-        companyName: "{{{ COMPANY_NAME }}}",
-        productName: "{{{ PRODUCT_NAME }}}",
-        productVersion: "{{{ PRODUCT_VERSION }}}",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
       };
 
-      // Force mobile browsers to respect the viewport
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         var meta = document.createElement('meta');
         meta.name = 'viewport';
@@ -63,9 +118,11 @@
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
-        createUnityInstance(canvas, config).then((unityInstance) => {
-          // You can assign unityInstance to a global window variable here for Flutter communication later!
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";
+        }).then((unityInstance) => {
           window.unityInstance = unityInstance; 
+          loadingCover.style.display = "none";
         }).catch((message) => {
           alert(message);
         });

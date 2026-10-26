@@ -1,0 +1,24 @@
+# WebAssembly Files
+*.wasm.gz
+  Content-Encoding: gzip
+  Content-Type: application/wasm
+
+*.wasm.br
+  Content-Encoding: br
+  Content-Type: application/wasm
+
+# JavaScript Files
+*.js.gz
+  Content-Encoding: gzip
+  Content-Type: application/javascript
+
+*.js.br
+  Content-Encoding: br
+  Content-Type: application/javascript
+
+# Unity Data Files
+*.data.gz
+  Content-Encoding: gzip
+
+*.data.br
+  Content-Encoding: br
